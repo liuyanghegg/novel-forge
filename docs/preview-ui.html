@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>界面预览</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #ecebe6;
+    font-family: -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    display: flex; gap: 32px; justify-content: center; align-items: flex-start;
+    padding: 32px; color: #2f2b26;
+  }
+  .phone {
+    width: 390px; height: 844px; background: #faf8f5; border-radius: 32px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.15); overflow: hidden;
+    display: flex; flex-direction: column; position: relative;
+  }
+  .status { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font-size: 12px; color: #6b6257; }
+  .nav { display: flex; align-items: center; gap: 12px; padding: 8px 16px 12px; }
+  .back { font-size: 20px; color: #2f2b26; }
+  .nav h1 { font-size: 18px; font-weight: 600; }
+  .scroll { flex: 1; overflow: hidden; padding: 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  .dim { background: #fff; border: 1px solid #efe9df; border-radius: 12px; padding: 10px 6px; text-align: center; }
+  .dim b { display: block; font-size: 12px; }
+  .dim span { font-size: 10px; color: #a49b8d; }
+  .card { background: #fff; border: 1px solid #efe9df; border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+  .card .row { display: flex; justify-content: space-between; align-items: center; }
+  .card .t { font-size: 14px; font-weight: 600; }
+  .card .badge { font-size: 10px; padding: 2px 8px; border-radius: 8px; background: #e8f0e6; color: #4a6b45; }
+  .card .meta { font-size: 11px; color: #a49b8d; margin-top: 4px; }
+  .composer { padding: 6px 12px 14px; }
+  .card-input { background: #fff; border: 1px solid #e6e0d6; border-radius: 14px; padding: 4px 8px; }
+  .card-input .field { min-height: 44px; padding: 10px; font-size: 15px; color: #a49b8d; }
+  .actions { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 2px; }
+  .left { display: flex; align-items: center; }
+  .mode { width: 46px; height: 26px; border-radius: 13px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 10px; font-weight: 700; }
+  .mode.auto { background: #e5484d; }
+  .mode.build { background: #30a46c; }
+  .mode.plan { background: #3d6ee0; }
+  .iconbtn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #6b6257; }
+  .reason { height: 36px; display: flex; align-items: center; padding: 0 4px; font-size: 12px; color: #6b6257; }
+  .send { width: 36px; height: 36px; border-radius: 18px; background: #30a46c; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .send.idle { background: #d8d0c2; }
+  /* chat screen */
+  .msg-list { flex: 1; overflow: hidden; padding: 8px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .bubble { max-width: 86%; border-radius: 14px; padding: 10px 14px; font-size: 14px; line-height: 21px; }
+  .bubble.user { align-self: flex-end; background: #3d3a35; color: #faf8f5; }
+  .bubble.ai { align-self: flex-start; background: #fff; border: 1px solid #efe9df; }
+  .tool-toggle { font-size: 11px; color: #8a7a5f; margin-top: 8px; }
+  .tool-list { margin-top: 6px; font-size: 11px; color: #4a6b45; line-height: 18px; }
+  .thinking { display: flex; align-items: center; gap: 8px; color: #8a7a5f; font-size: 13px; }
+  .spinner { width: 14px; height: 14px; border: 2px solid #d8d0c2; border-top-color: #8a7a5f; border-radius: 50%; animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .tag { font-size: 10px; color: #a49b8d; text-align: center; margin-top: 6px; }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="status"><span>10:11</span><span>4G · 82%</span></div>
+    <div class="nav"><div class="back">‹</div><h1>夜渡</h1></div>
+    <div class="scroll">
+      <div class="grid">
+        <div class="dim"><b>章节</b><span>5 章</span></div>
+        <div class="dim"><b>人物</b><span>4</span></div>
+        <div class="dim"><b>地点</b><span>3</span></div>
+        <div class="dim"><b>物品</b><span>2</span></div>
+        <div class="dim"><b>势力</b><span>0</span></div>
+        <div class="dim"><b>规则</b><span>6</span></div>
+        <div class="dim"><b>伏笔</b><span>2</span></div>
+        <div class="dim"><b>事件</b><span>5</span></div>
+        <div class="dim"><b>时间线</b><span>3</span></div>
+      </div>
+      <div class="card">
+        <div class="row"><span class="t">第 3 章 · 旧码头</span><span class="badge">已落地</span></div>
+        <div class="meta">草稿 · 1176 字 · 蓝图 4 节拍</div>
+      </div>
+      <div class="card">
+        <div class="row"><span class="t">第 4 章 · 缺页之账</span><span class="badge">已落地</span></div>
+        <div class="meta">草稿 · 954 字</div>
+      </div>
+    </div>
+    <div class="composer">
+      <div class="card-input">
+        <div class="field">说点什么：改设定、重写某章、问剧情…</div>
+        <div class="actions">
+          <div class="left">
+            <div class="mode build">BUILD</div>
+            <div class="iconbtn">◉</div>
+            <div class="iconbtn">＋</div>
+            <div class="reason">思考·标准</div>
+          </div>
+          <div class="send idle">↑</div>
+        </div>
+      </div>
+    </div>
+    <div class="tag">详情页 · 底部对话框</div>
+  </div>
+
+  <div class="phone">
+    <div class="status"><span>10:11</span><span>4G · 82%</span></div>
+    <div class="nav"><div class="back">‹</div><h1>对话改稿</h1></div>
+    <div class="msg-list">
+      <div class="bubble user">第 3 章写偏了，重写，蓝图要改就一起改</div>
+      <div class="bubble ai">
+        先看蓝图和快照，第 3 章的「旧码头」目标还在，但实体变化漏了沈舟。
+        <div class="tool-toggle">工具调用 3 次 ＞</div>
+      </div>
+      <div class="bubble ai">
+        <div class="thinking"><div class="spinner"></div>思考中…</div>
+      </div>
+    </div>
+    <div class="composer">
+      <div class="card-input">
+        <div class="field">说点什么：改设定、重写某章、问剧情…</div>
+        <div class="actions">
+          <div class="left">
+            <div class="mode auto">AUTO</div>
+            <div class="iconbtn">◉</div>
+            <div class="iconbtn">＋</div>
+            <div class="reason">思考·深</div>
+          </div>
+          <div class="send">↑</div>
+        </div>
+      </div>
+    </div>
+    <div class="tag">对话页 · 同款输入区</div>
+  </div>
+</body>
+</html>

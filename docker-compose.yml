@@ -1,0 +1,21 @@
+services:
+  novel-server:
+    build: .
+    image: novel-forge-server:local
+    container_name: novel-forge-server
+    restart: unless-stopped
+    ports:
+      - "8788:8788"
+    env_file:
+      - .env.server
+    environment:
+      DATA_DIR: /data
+      WEB_ROOT: /app/web
+    volumes:
+      - ./data:/data
+      - ./backups:/backups
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

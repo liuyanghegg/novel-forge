@@ -1,0 +1,73 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+
+# AI 工具本地目录（附件、凭据）
+.aicode/
+
+# Android 本地 SDK 路径
+local.properties
+
+# typescript
+*.tsbuildinfo
+
+# generated native folders
+/ios
+/android
+
+# 构建产物 / 本地数据
+dist-web/
+dist-author-web/
+dist-server/
+dist-server.old/
+dist-server.new/
+dist-server.broken/
+runtime-beta/
+build-out/
+data/
+backups/
+*.apk
+.cache/
+
+# 本机凭据与附件
+.aicode/
+.env
+.env.*
+# 配置模板要进仓库（不含真实值）
+!.env.server.example
+
+# 构建产物（不入库）
+dist-smoke2/
+__pycache__/
+*.pyc

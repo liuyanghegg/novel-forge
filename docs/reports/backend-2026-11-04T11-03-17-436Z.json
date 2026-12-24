@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-11-04T11:03:17.436Z",
+  "withLive": false,
+  "ok": true,
+  "steps": [
+    {
+      "name": "tsc",
+      "layer": "L0",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 19130,
+      "tail": ""
+    },
+    {
+      "name": "lint",
+      "layer": "L0",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 16736,
+      "tail": ""
+    },
+    {
+      "name": "vitest",
+      "layer": "L1",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 64015,
+      "tail": "\u001b[22m\u001b[39m[tool] 被拒绝 \n[tool] 不再通知 \n\n\u001b[90mstderr\u001b[2m | __tests__/logger.test.ts\u001b[2m > \u001b[22m\u001b[2mlogger\u001b[2m > \u001b[22m\u001b[2m只有 warn/error 触发落盘\n\u001b[22m\u001b[39m[tool] 拒绝 \n[provider] 失败 \n\n\u001b[90mstderr\u001b[2m | __tests__/tools.registry.test.ts\u001b[2m > \u001b[22m\u001b[2mexecuteToolCall\u001b[2m > \u001b[22m\u001b[2m未注册工具直接拒绝并落审计\n\u001b[22m\u001b[39m[tool] 工具未执行: delete_everything {\"code\":\"unknown_tool\",\"message\":\"未注册的工具: delete_everything\",\"decision\":\"deny\"}\n\n\u001b[90mstderr\u001b[2m | __tests__/tools.registry.test.ts\u001b[2m > \u001b[22m\u001b[2mexecuteToolCall\u001b[2m > \u001b[22m\u001b[2m角色越权调用被拒绝\n\u001b[22m\u001b[39m[tool] 工具未执行: write_chapter_draft {\"code\":\"forbidden\",\"message\":\"角色 critic 无权调用 write_chapter_draft\",\"decision\":\"deny\"}"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "url": "http://127.0.0.1:18788",
+  "checks": [
+    {
+      "name": "登录页加载",
+      "result": "PASS",
+      "detail": "小说工坊 · 写作控制台"
+    },
+    {
+      "name": "登录进入作品页",
+      "result": "PASS"
+    },
+    {
+      "name": "页面创建作品并进入详情",
+      "result": "PASS"
+    },
+    {
+      "name": "生成作业进度更新到完成",
+      "result": "PASS"
+    },
+    {
+      "name": "页面打开章节阅读器",
+      "result": "PASS",
+      "detail": {
+        "characters": 612
+      }
+    },
+    {
+      "name": "页面按钮下载正文",
+      "result": "PASS",
+      "detail": {
+        "filename": "job_mxys1s3je76b2a12-fulltext.md",
+        "bytes": 636
+      }
+    },
+    {
+      "name": "作品标签页 library 可用",
+      "result": "PASS"
+    },
+    {
+      "name": "作品标签页 tasks 可用",
+      "result": "PASS"
+    },
+    {
+      "name": "作品标签页 prompts 可用",
+      "result": "PASS"
+    },
+    {
+      "name": "作品标签页 check 可用",
+      "result": "PASS"
+    },
+    {
+      "name": "页面执行检查点回滚",
+      "result": "PASS"
+    },
+    {
+      "name": "页面打开连贯性验收",
+      "result": "PASS"
+    },
+    {
+      "name": "页面打开漂移分析",
+      "result": "PASS"
+    },
+    {
+      "name": "页面提交反馈并查看详情",
+      "result": "PASS"
+    },
+    {
+      "name": "账号与模型页面可用",
+      "result": "PASS"
+    },
+    {
+      "name": "390px 手机宽度无横向溢出",
+      "result": "PASS",
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390
+      }
+    },
+    {
+      "name": "手机宽度导出按钮可达",
+      "result": "PASS",
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "dialogs": [
+    "回滚到「落地后 · 第1章」？\n\n当前章节、修订与快照会被覆盖（系统会先自动存一个安全检查点）。",
+    "已回滚：章节 1 / 修订 1 / 快照 1\n安全检查点：ckpt_mxys24hgftzpehya",
+    "这条反馈与你之前提交的重复，已合并到原条目跟进。"
+  ],
+  "result": "PASS"
+}

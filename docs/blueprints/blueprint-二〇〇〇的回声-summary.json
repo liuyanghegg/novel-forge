@@ -1,0 +1,20 @@
+{
+  "workId": "w_mw3o4zwxf14vudct",
+  "title": "二〇〇〇的回声",
+  "totalChapters": 500,
+  "plannedChapters": 500,
+  "volumes": 10,
+  "spineProblems": [],
+  "volumeProblems": [],
+  "failedVolumes": [],
+  "era": {
+    "from": 2000,
+    "to": 2023,
+    "anchor": "千禧年至疫后复苏的中国腾飞期"
+  },
+  "ability": {
+    "rule": "能忆起前世大众级事件与趋势的模糊轮廓，细节不可控",
+    "cost": "强行回忆致头痛失眠，记错则误导决策并反噬信任",
+    "ceiling": "只能知大概方向与结果，无法预知具体时间、人名与数据"
+  }
+}

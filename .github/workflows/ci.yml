@@ -1,0 +1,97 @@
+name: CI（静态 + 单测 + 服务端）
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: L0 静态与构建
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: 类型检查（全仓）
+        run: npx tsc --noEmit
+      - name: 代码规范
+        run: npx expo lint
+      - name: 依赖诊断
+        run: npx expo-doctor
+      - name: 服务端构建
+        run: npm run server:build
+      - name: 密钥扫描
+        run: npm run test:secrets
+
+  unit:
+    name: L1 单元与集成
+    runs-on: ubuntu-latest
+    needs: static
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      # 真实模型与真机类用例默认 skip；这里只跑不依赖外网的部分
+      - run: npx vitest run
+
+  server:
+    name: L1 服务端（API + 故障注入 + 远端 provider + 30 章链路）
+    runs-on: ubuntu-latest
+    needs: static
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run server:build
+      - run: npm run test:server
+      - name: Web Beta 真实进程与恢复验收
+        run: npm run server:bundle && npm run test:beta
+      - name: Chromium 安装（页面验收）
+        run: npx playwright install --with-deps chromium
+      - name: Web 页面与手机宽度验收
+        run: |
+          node scripts/browser-test-server.mjs &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          npm run test:browser
+      - name: 服务端容器冒烟
+        run: |
+          docker build -t novel-forge-server:ci .
+          docker run -d --name nf-ci -p 8788:8788 \
+            -e DATA_DIR=/data \
+            -e MODEL_API_KEY=ci-placeholder \
+            -e ADMIN_USERNAME=admin \
+            -e ADMIN_PASSWORD=ci-password-123 \
+            novel-forge-server:ci
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8788/api/ping; then echo "ping ok"; break; fi
+            sleep 1
+          done
+          # 未登录访问业务接口必须 401；控制台首页必须 200
+          curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8788/api/health | grep -q 401
+          curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8788/ | grep -q 200
+          # 登录后 health 返回 200
+          curl -s -c /tmp/ci.jar -X POST http://127.0.0.1:8788/api/auth/login \
+            -H 'Content-Type: application/json' \
+            -d '{"username":"admin","password":"ci-password-123"}' | grep -q '"ok":true'
+          curl -sf -b /tmp/ci.jar http://127.0.0.1:8788/api/health
+          docker logs nf-ci
+          docker rm -f nf-ci

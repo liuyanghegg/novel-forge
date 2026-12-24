@@ -1,0 +1,73 @@
+{
+  "name": "novel-forge-beta-process-smoke",
+  "startedAt": "2026-12-22T13:50:35.191Z",
+  "node": "v26.12.1",
+  "checks": [
+    {
+      "name": "独立 bundle 真实进程启动与健康检查",
+      "result": "PASS",
+      "detail": {
+        "version": "0.1.0-beta.1",
+        "node": "v26.12.1"
+      }
+    },
+    {
+      "name": "真实队列双账号生成与 OpenAI 工具提交协议",
+      "result": "PASS",
+      "detail": {
+        "jobs": [
+          "job_mxyrhc6541712276",
+          "job_mxyrhc6n547ad86d"
+        ],
+        "upstreamCalls": 22
+      }
+    },
+    {
+      "name": "登录后的跨账号作品、作业、产物访问均为 404",
+      "result": "PASS",
+      "detail": [
+        {
+          "path": "/api/works/w_mxyrhc2qda4cfabf",
+          "status": 404
+        },
+        {
+          "path": "/api/jobs/job_mxyrhc6541712276",
+          "status": 404
+        },
+        {
+          "path": "/api/jobs/job_mxyrhc6541712276/artifacts/fulltext.md",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "name": "正文产物可通过浏览器下载接口读取",
+      "result": "PASS"
+    },
+    {
+      "name": "会话写操作缺少 CSRF 时拒绝",
+      "result": "PASS"
+    },
+    {
+      "name": "真实进程 SIGTERM 重启后账号、作品、章节与作业保持",
+      "result": "PASS"
+    },
+    {
+      "name": "异目录恢复后仍可下载正文与执行检查点回滚",
+      "result": "PASS"
+    },
+    {
+      "name": "在线备份、解包恢复、双账号登录及作业内容一致",
+      "result": "PASS",
+      "detail": {
+        "backup": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\novel-forge-beta-Glo5Zc\\backup"
+      }
+    },
+    {
+      "name": "恢复后的根库不保存明文密码",
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS",
+  "finishedAt": "2026-12-22T13:51:07.061Z"
+}

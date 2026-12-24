@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-11-04T13:19:16.661Z",
+  "withLive": false,
+  "ok": false,
+  "steps": [
+    {
+      "name": "tsc",
+      "layer": "L0",
+      "passed": false,
+      "exitCode": 2,
+      "durationMs": 44402,
+      "tail": "__tests__/invalidOutputs.test.ts(62,21): error TS2352: Conversion of type '{ status: string; } & Record<string, unknown>' to type '{ failures: { code: string; }[]; }' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.\n  Property 'failures' is missing in type '{ status: string; } & Record<string, unknown>' but required in type '{ failures: { code: string; }[]; }'."
+    }
+  ]
+}

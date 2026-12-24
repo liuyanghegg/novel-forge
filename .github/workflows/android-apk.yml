@@ -1,0 +1,127 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: 构建类型
+        type: choice
+        options:
+          - release
+          - debug
+        default: release
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EXPO_NO_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: 检查 Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME" || true
+          ls "$ANDROID_HOME/cmdline-tools/latest/bin" || true
+
+      - name: 安装 Android SDK 组件
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then SDKMANAGER="sdkmanager"; fi
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --update || true
+          echo "---- 可用平台 ----"
+          "$SDKMANAGER" --list 2>/dev/null | grep -E "platforms;android-3[6-9]" | head -10 || true
+          "$SDKMANAGER" --install "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
+          ls "$ANDROID_HOME/platforms"
+          # SDK 37 的包名带小版本，AGP 仍按 android-37 目录查找，建链接兼容。
+          ln -sfn "$ANDROID_HOME/platforms/android-37.0" "$ANDROID_HOME/platforms/android-37" || true
+
+      - name: 安装依赖
+        run: npm ci --no-audit --no-fund
+
+      - name: 生成原生工程
+        run: npx expo prebuild --platform android --clean --no-install
+
+      - name: 配置签名
+        if: ${{ inputs.variant == 'release' }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::未配置 ANDROID_KEYSTORE_BASE64，release 将回退到 debug 签名"
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
+          if ! grep -q "release.keystore" android/app/build.gradle; then
+            sed -i "s|signingConfigs {|signingConfigs {\n            release {\n                storeFile file('release.keystore')\n                storePassword '${KS_PASSWORD}'\n                keyAlias '${KEY_ALIAS}'\n                keyPassword '${KEY_PASSWORD}'\n            }|" android/app/build.gradle
+            sed -i "s|signingConfig signingConfigs.debug|signingConfig signingConfigs.release|" android/app/build.gradle
+            echo "已配置 release 签名"
+          else
+            echo "签名配置未变更"
+          fi
+
+      - name: 配置 Gradle 镜像
+        run: |
+          mkdir -p ~/.gradle
+          cat > ~/.gradle/init.gradle <<'EOF'
+          allprojects {
+            repositories {
+              maven { url 'https://maven.aliyun.com/repository/google' }
+              maven { url 'https://maven.aliyun.com/repository/central' }
+              maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+              google()
+              mavenCentral()
+            }
+          }
+          settingsEvaluated { settings ->
+            settings.pluginManagement.repositories {
+              maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+              gradlePluginPortal()
+            }
+          }
+          EOF
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.4.1"
+
+      - name: 清理磁盘
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android/sdk/system-images /opt/hostedtoolcache/CodeQL || true
+          df -h /
+
+      - name: 构建 APK
+        env:
+          GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx3072m -Dorg.gradle.daemon=false
+        run: |
+          cd android
+          ./gradlew assemble${{ inputs.variant == 'debug' && 'Debug' || 'Release' }} --no-daemon --stacktrace -Dorg.gradle.workers.max=2 -PreactNativeArchitectures=arm64-v8a
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: novel-forge-${{ inputs.variant }}-${{ github.run_number }}
+          path: android/app/build/outputs/apk/*/*.apk
+          if-no-files-found: error
